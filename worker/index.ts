@@ -24,7 +24,7 @@ const fromB64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g,"+").replace(
 const enc = new TextEncoder();
 async function digestPassword(password: string, salt: string) {
   const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name:"PBKDF2", salt:enc.encode(salt), iterations:210000, hash:"SHA-256" }, key, 256);
+  const bits = await crypto.subtle.deriveBits({ name:"PBKDF2", salt:enc.encode(salt), iterations:100000, hash:"SHA-256" }, key, 256);
   return b64(bits);
 }
 async function sign(payload: object, secret: string) {
