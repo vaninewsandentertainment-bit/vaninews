@@ -14,4 +14,4 @@ binding = "MEDIA"
 bucket_name = "vani-news-media"
 
 [vars]
-SITE_ORIGIN = "https://YOUR-PAGES-DOMAIN.pages.dev"
+SITE_ORIGIN = "https://vaninews.pages.dev"
